@@ -1870,6 +1870,12 @@ footer a {
             40px;
 
     }
+    .project-grid {
+
+        grid-template-columns:
+            1fr;
+
+    }
 
 
     .project-card {
@@ -2003,7 +2009,8 @@ footer a {
 
 
     .hero-content {
-
+margin-left: 10px;
+margin-right: 10px;
         padding:
             25px 20px;
 
