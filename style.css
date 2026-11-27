@@ -1313,6 +1313,52 @@ padding : 16px;
 }
 
 
+.project-link {
+
+    display:
+        inline-flex;
+
+    align-items:
+        center;
+
+    gap:
+        6px;
+
+    margin-top:
+        16px;
+
+    color:
+        var(--accent);
+
+    font-size:
+        .82rem;
+
+    font-weight:
+        700;
+
+}
+
+
+.project-link:hover {
+
+    text-decoration:
+        underline;
+
+}
+
+
+.project-link:focus-visible {
+
+    outline:
+        2px solid
+        var(--accent);
+
+    outline-offset:
+        4px;
+
+}
+
+
 /* ==========================================
    CERTIFICATES
    ========================================== */
@@ -1536,7 +1582,7 @@ padding : 16px;
 }
 
 
-.timeline p:last-child {
+.timeline-item > p:not(.timeline-role) {
 
     color:
         var(--muted);
@@ -2726,4 +2772,3 @@ margin-right: 10px;
         transform: translate3d(15%, -5%, 0) rotate(0deg);
     }
 }
-
