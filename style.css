@@ -1933,6 +1933,14 @@ padding : 16px;
 
 }
 
+.contact-form-status[data-state="success"] {
+    color: #198754;
+}
+
+.contact-form-status[data-state="error"] {
+    color: #dc3545;
+}
+
 
 /* ==========================================
    FOOTER
