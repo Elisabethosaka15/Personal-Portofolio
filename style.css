@@ -1795,6 +1795,145 @@ padding : 16px;
 }
 
 
+.contact-form {
+
+    grid-column:
+        1 / -1;
+
+    display:
+        grid;
+
+    gap:
+        18px;
+
+    padding-top:
+        8px;
+
+}
+
+
+.contact-form-fields {
+
+    display:
+        grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap:
+        16px;
+
+}
+
+
+.contact-form label {
+
+    display:
+        grid;
+
+    gap:
+        7px;
+
+    color:
+        var(--text);
+
+    font-size:
+        .82rem;
+
+    font-weight:
+        600;
+
+}
+
+
+.contact-form input,
+.contact-form textarea {
+
+    width:
+        100%;
+
+    padding:
+        12px 14px;
+
+    border:
+        1px solid
+        var(--line);
+
+    border-radius:
+        10px;
+
+    background:
+        var(--surface);
+
+    color:
+        var(--text);
+
+    font:
+        inherit;
+
+    font-size:
+        .86rem;
+
+}
+
+
+.contact-form textarea {
+
+    resize:
+        vertical;
+
+}
+
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+
+    outline:
+        2px solid
+        var(--accent);
+
+    outline-offset:
+        2px;
+
+}
+
+
+.contact-form button {
+
+    justify-self:
+        start;
+
+    cursor:
+        pointer;
+
+}
+
+
+.contact-form button:disabled {
+
+    cursor:
+        wait;
+
+    opacity:
+        .7;
+
+}
+
+
+.contact-form-status {
+
+    min-height:
+        1.5em;
+
+    color:
+        var(--muted);
+
+    font-size:
+        .84rem;
+
+}
+
+
 /* ==========================================
    FOOTER
    ========================================== */
@@ -2147,6 +2286,14 @@ margin-right: 10px;
 
         padding:
             35px 25px;
+
+    }
+
+
+    .contact-form-fields {
+
+        grid-template-columns:
+            1fr;
 
     }
 
