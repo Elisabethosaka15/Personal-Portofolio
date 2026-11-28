@@ -73,7 +73,12 @@ module.exports = async function handler(req, res) {
         });
 
         if (!emailResponse.ok) {
-            console.error("EmailJS rejected the request with status", emailResponse.status);
+            const providerError = await emailResponse.text();
+            console.error(
+                "EmailJS rejected the request:",
+                emailResponse.status,
+                providerError
+            );
             return res.status(502).json({ error: "Email provider rejected the request." });
         }
 
