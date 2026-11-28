@@ -282,3 +282,45 @@ certificateModalClose.addEventListener("click", closeCertificate);
 /* ========================================== CLOSE KETIKA KLIK BACKGROUND ========================================== */
 certificateModal.addEventListener("click", event => { if (event.target === certificateModal) { closeCertificate(); } }); /* ========================================== CLOSE DENGAN ESC ========================================== */
 document.addEventListener("keydown", event => { if (event.key === "Escape" && certificateModal.classList.contains("show")) { closeCertificate(); } });
+
+/* ==========================================
+   CONTACT FORM / EMAILJS API
+   ========================================== */
+const emailForm = document.getElementById("emailForm");
+const emailSubmitButton = document.getElementById("emailSubmitButton");
+const emailFormStatus = document.getElementById("emailFormStatus");
+
+emailForm.addEventListener("submit", async event => {
+    event.preventDefault();
+    emailFormStatus.textContent = "Mengirim pesan...";
+    emailFormStatus.removeAttribute("data-state");
+    emailSubmitButton.disabled = true;
+
+    const formData = new FormData(emailForm);
+
+    try {
+        const response = await fetch("/api/send-email", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                name: formData.get("name"),
+                email: formData.get("email"),
+                message: formData.get("message")
+            })
+        });
+
+        if (!response.ok) {
+            throw new Error("Email service returned an error.");
+        }
+
+        emailForm.reset();
+        emailFormStatus.textContent = "Pesan berhasil dikirim. Terima kasih telah menghubungi saya!";
+        emailFormStatus.dataset.state = "success";
+    } catch (error) {
+        emailFormStatus.textContent = "Pesan belum dapat dikirim. Silakan coba lagi atau hubungi saya melalui email.";
+        emailFormStatus.dataset.state = "error";
+        console.error("Contact form submission failed:", error);
+    } finally {
+        emailSubmitButton.disabled = false;
+    }
+});
